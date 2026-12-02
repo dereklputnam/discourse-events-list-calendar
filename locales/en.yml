@@ -30,6 +30,9 @@ en:
             new_tags:
               label: "New button tags"
               description: "Optional. New topics default to these tags, including from the sidebar button and the c shortcut."
+            smart_sort:
+              label: "Sort events by date"
+              description: "Upcoming events first, soonest to furthest, then past events, most recent first. Reorders the topics already loaded, so pair it with the list query event:any order:event-start."
             hide_topic_list:
               label: "Hide topic list"
               description: "Hide the standard topic list on this page"

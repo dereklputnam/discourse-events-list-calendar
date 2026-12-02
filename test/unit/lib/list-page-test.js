@@ -9,6 +9,7 @@ import {
   newTopicTags,
   showsCalendar,
   showsSidebar,
+  smartSortTopics,
 } from "../../../discourse/lib/list-page";
 
 module("Unit | Lib | list-page", function () {
@@ -129,5 +130,27 @@ module("Unit | Lib | list-page", function () {
     assert.false(calendarCollapsed("0", true));
     assert.true(calendarCollapsed(null, true));
     assert.false(calendarCollapsed(null, false));
+  });
+
+  test("smartSortTopics puts upcoming first, then past, then undated", function (assert) {
+    const now = Date.parse("2026-12-02T12:00:00Z");
+    const t = (id, start, end) => ({
+      id,
+      event_starts_at: start,
+      event_ends_at: end,
+    });
+    const topics = [
+      t(1, "2026-10-01T10:00:00Z", "2026-10-01T11:00:00Z"), // past, older
+      t(2, "2026-12-20T10:00:00Z", "2026-12-20T11:00:00Z"), // upcoming, far
+      t(3), // no event date
+      t(4, "2026-11-20T10:00:00Z", "2026-11-20T11:00:00Z"), // past, recent
+      t(5, "2026-12-05T10:00:00Z", "2026-12-05T11:00:00Z"), // upcoming, soon
+      t(6, "2026-12-02T09:00:00Z", "2026-12-02T15:00:00Z"), // running now
+    ];
+
+    assert.deepEqual(
+      smartSortTopics(topics, now).map((x) => x.id),
+      [6, 5, 2, 4, 1, 3]
+    );
   });
 });

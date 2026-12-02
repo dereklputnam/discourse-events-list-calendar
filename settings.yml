@@ -28,5 +28,7 @@ list_pages:
         type: boolean
       new_tags:
         type: tags
+      smart_sort:
+        type: boolean
       hide_topic_list:
         type: boolean

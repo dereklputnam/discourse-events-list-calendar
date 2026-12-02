@@ -67,3 +67,34 @@ export function newIcon(page) {
 export function calendarCollapsed(stored, mobile) {
   return stored === "1" ? true : stored === "0" ? false : !!mobile;
 }
+
+// "Smart" order for event topics: events that are upcoming or still running come
+// first, soonest to furthest; then past events, most recent first; then topics
+// without an event date, in their original order.
+export function smartSortTopics(topics, now = Date.now()) {
+  const time = (value) => {
+    const ms = value ? Date.parse(value) : NaN;
+    return Number.isNaN(ms) ? null : ms;
+  };
+  const start = (topic) => time(topic.event_starts_at);
+  const end = (topic) => time(topic.event_ends_at) ?? start(topic);
+
+  const upcoming = [];
+  const past = [];
+  const undated = [];
+
+  for (const topic of topics) {
+    if (start(topic) === null) {
+      undated.push(topic);
+    } else if (end(topic) >= now) {
+      upcoming.push(topic);
+    } else {
+      past.push(topic);
+    }
+  }
+
+  upcoming.sort((a, b) => start(a) - start(b));
+  past.sort((a, b) => start(b) - start(a));
+
+  return [...upcoming, ...past, ...undated];
+}

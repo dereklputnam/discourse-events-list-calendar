@@ -3,6 +3,7 @@ import I18n from "discourse-i18n";
 import EventsCalendarToggle from "../components/events-calendar-toggle";
 import EventsListCalendar from "../components/events-list-calendar";
 import EventsListSidebar from "../components/events-list-sidebar";
+import EventsSmartSort from "../components/events-smart-sort";
 import EventsNewTopicButton from "../components/events-new-topic-button";
 import {
   composerLabel,
@@ -17,6 +18,7 @@ import {
 export default apiInitializer((api) => {
   api.renderInOutlet("discovery-list-container-top", EventsListCalendar);
   api.renderInOutlet("discovery-list-container-top", EventsListSidebar);
+  api.renderInOutlet("discovery-list-container-top", EventsSmartSort);
   // Inside the navigation bar, where the New Topic button sits on /latest
   api.renderInOutlet("after-create-topic-button", EventsCalendarToggle);
   api.renderInOutlet("after-create-topic-button", EventsNewTopicButton);
